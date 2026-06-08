@@ -3,8 +3,8 @@ use crate::{
     theme::{Color, Style},
     Theme,
 };
-use ahash::HashMap;
 use arc_swap::ArcSwap;
+use hashbrown::HashMap;
 use helix_core::unicode::width::UnicodeWidthStr;
 use helix_stdx::string::StackString;
 use once_cell::sync::Lazy;
@@ -106,7 +106,7 @@ macro_rules! icon {
         Icon {
             glyph: Some(StackString::from($glyph)),
             style: None,
-            padding: Padding { left: 0, right: 0 },
+            padding: None,
             is_user_overridden: false,
         }
     };
@@ -624,42 +624,43 @@ impl Fs {
 
 static FILE: LazyLock<File> = LazyLock::new(|| File {
     filename: icons! {
-        "README" => { glyph: "󰂺", fg: "#C8C8C8", padding: [1, 2] },
-        "README.md" => { glyph: "󰂺", fg: "#C8C8C8", padding: [1, 2] },
-        "LICENSE" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
-        "LICENSE-MIT" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
-        "LICENSE-APACHE" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
-        "LICENSE-GPL" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
-        "LICENSE-AGPL" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
-        "CHANGELOG.md" => { glyph: "", fg: "#7bab43", padding: [1, 2] },
-        "CODE_OF_CONDUCT.md" => { glyph: "", fg: "#f7769d", padding: [1, 2] },
-        "SECURITY.md" => { glyph: "󰒃", fg: "#BEC4C9", padding: [1, 2] },
-        ".gitignore" => { glyph: "", fg: "#f15233", padding: [1, 2] },
-        ".gitattributes" => { glyph: "", fg: "#f15233", padding: [1, 2] },
-        ".git-blame-ignore-revs" => { glyph: "", fg: "#f15233", padding: [1, 2] },
-        ".gitmodules" => { glyph: "", fg: "#f15233", padding: [1, 2] },
-        ".editorconfig" => { glyph: "", padding: [1, 2] },
         ".dockerignore" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
-        ".ignore" => {glyph: "󰈉", padding: [1, 2] },
-        "docker-compose.yaml" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
-        "compose.yaml" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
-        "Makefile" => {glyph: "", padding: [1, 2] },
-        ".prettierrc" => {glyph: "", padding: [1, 2] },
-        ".prettierignore" => {glyph: "", padding: [1, 2] },
-        "Dockerfile" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
+        ".editorconfig" => { glyph: "", padding: [1, 2] },
         ".env" => { glyph: "", padding: [1, 2] },
         ".envrc" => { glyph: "", padding: [1, 2] },
+        ".git-blame-ignore-revs" => { glyph: "", fg: "#f15233", padding: [1, 2] },
+        ".gitattributes" => { glyph: "", fg: "#f15233", padding: [1, 2] },
+        ".gitignore" => { glyph: "", fg: "#f15233", padding: [1, 2] },
+        ".gitmodules" => { glyph: "", fg: "#f15233", padding: [1, 2] },
+        ".ignore" => {glyph: "󰈉", padding: [1, 2] },
         ".mailmap" => { glyph: "", padding: [1, 2] },
+        ".prettierignore" => {glyph: "", padding: [1, 2] },
+        ".prettierrc" => {glyph: "", padding: [1, 2] },
         ".vimrc" => { glyph: "", fg: "#007f00", padding: [1, 2] },
-        "zig.build.zon" => { glyph : "", fg: "#F69A1B", padding: [1, 2] },
+        "CHANGELOG.md" => { glyph: "", fg: "#7bab43", padding: [1, 2] },
+        "CODE_OF_CONDUCT.md" => { glyph: "", fg: "#f7769d", padding: [1, 2] },
+        "Dockerfile" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
         "Justfile" => { glyph : "󰖷", fg: "#888888", padding: [1, 2] },
+        "LICENSE" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
+        "LICENSE-AGPL" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
+        "LICENSE-APACHE" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
+        "LICENSE-GPL" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
+        "LICENSE-MIT" => { glyph: "", fg: "#D0BF41", padding: [1, 1] },
+        "Makefile" => {glyph: "", padding: [1, 2] },
+        "README" => { glyph: "󰂺", fg: "#C8C8C8", padding: [1, 2] },
+        "README.md" => { glyph: "󰂺", fg: "#C8C8C8", padding: [1, 2] },
+        "SECURITY.md" => { glyph: "󰒃", fg: "#BEC4C9", padding: [1, 2] },
+        "compose.yaml" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
+        "docker-compose.yaml" => {glyph: "󰡨", fg: "#0096e6", padding: [1, 2] },
         "justfile" => { glyph : "󰖷", fg: "#888888", padding: [1, 2] },
+        "zig.build.zon" => { glyph : "", fg: "#F69A1B", padding: [1, 2] },
     },
     extension: icons! {
         "3gp" => { glyph:  "", fg: "#FD971F", padding: [1, 2] },
         "3mf" => { glyph: "󰆧", fg: "#888888", padding: [1, 2] },
         "7z" => { glyph: "", fg: "#ECA517", padding: [1, 2] },
         "Dockerfile" => { glyph: "󰡨", fg : "#458EE6", padding: [1, 2] },
+        "Justfile" => { glyph : "󰖷", fg: "#888888", padding: [1, 2] },
         "R" => { glyph: "󰟔", fg: "#2266BA", padding: [1, 2] },
         "a" => { glyph: "", fg: "#C8C8C8", padding: [1, 2] },
         "aac" => { glyph: "", fg: "#00AFFF", padding: [1, 2] },
@@ -871,7 +872,6 @@ static FILE: LazyLock<File> = LazyLock::new(|| File {
         "json5" => { glyph : "", fg: "#CBCB41", padding: [1, 2] },
         "jsonc" => { glyph : "", fg: "#CBCB41", padding: [1, 2] },
         "jsx" => { glyph : "", fg: "#20C2E3", padding: [1, 2] },
-        "Justfile" => { glyph : "󰖷", fg: "#888888", padding: [1, 2] },
         "justfile" => { glyph : "󰖷", fg: "#888888", padding: [1, 2] },
         "jwmrc" => { glyph : "", fg: "#0078CD", padding: [1, 2] },
         "jxl" => { glyph : "", fg: "#A074C4", padding: [1, 2] },
@@ -1146,14 +1146,6 @@ static FILE: LazyLock<File> = LazyLock::new(|| File {
         "zst" => { glyph : "", fg: "#ECA517", padding: [1, 2] },
         "🔥" => { glyph : "", fg: "#FF4C1F", padding: [1, 2] },
     },
-    language: icons! {
-        "git-commit" => {glyph: "", fg: "#f15233", padding: [1, 2] },
-        "git-rebase" => {glyph: "", fg: "#f15233", padding: [1, 2] },
-        "git-config" => {glyph: "", fg: "#f15233", padding: [1, 2] },
-        "helm" => {glyph: "", fg: "#277a9f", padding: [1, 2] },
-        "nginx" => {glyph: "", fg: "#019639", padding: [1, 2] },
-        "text" => { glyph: "", padding: [1, 2] },
-    },
 });
 
 #[derive(Debug, Default, Deserialize, PartialEq, Eq, Clone)]
@@ -1162,8 +1154,6 @@ pub struct File {
     filename: HashMap<SmartString, Icon>,
     #[serde(default)]
     extension: HashMap<SmartString, Icon>,
-    #[serde(default)]
-    language: HashMap<SmartString, Icon>,
 }
 
 impl File {
@@ -1221,15 +1211,6 @@ impl File {
 
     #[inline]
     #[must_use]
-    pub fn get_by_lang(&self, lang: &str) -> Option<Icon> {
-        self.language
-            .get(lang)
-            .or_else(|| FILE.language.get(lang))
-            .copied()
-    }
-
-    #[inline]
-    #[must_use]
     pub fn get_or_default<P: AsRef<Path>>(&self, path: P) -> Icon {
         self.get(path)
             .unwrap_or_else(|| icon!(glyph: "", padding: [1, 2]))
@@ -1238,6 +1219,16 @@ impl File {
     #[inline]
     #[must_use]
     pub fn get_style_from_theme<D: Display>(&self, theme: &Theme, scope: D) -> Option<Style> {
+        theme.try_get_exact(&format!("icons.file.{scope}"))
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn get_active_style_from_theme<D: Display>(
+        &self,
+        theme: &Theme,
+        scope: D,
+    ) -> Option<Style> {
         if let Some(style) = theme.try_get_exact(&format!("icons.file.{scope}.active")) {
             return Some(style);
         }
@@ -1247,9 +1238,35 @@ impl File {
 
 static DIRECTORY: LazyLock<Directory> = LazyLock::new(|| Directory {
     icons: icons! {
+        // Special names.
         "default" => { glyph: "󰉋", padding: [1, 2] },
         "open" => { glyph: "󰝰", padding: [1, 2] },
+
+        ".config" => { glyph: "", padding: [1, 2] },
+        ".exercism" => { glyph: "", padding: [1, 2] },
         ".git" => { glyph: "", padding: [1, 2] },
+        ".github" => { glyph: "", padding: [1, 2] },
+        ".npm" => { glyph: "", padding: [1, 2] },
+        ".opam" => { glyph: "", padding: [1, 2] },
+        ".ssh" => { glyph: "󰢬", padding: [1, 2] },
+        "Contacts" => { glyph: "󰉌", padding: [1, 2] },
+        "Documents" => { glyph: "󰲂", padding: [1, 2] },
+        "Downloads" => { glyph: "󰉍", padding: [1, 2] },
+        "Favorites" => { glyph: "󰚝", padding: [1, 2] },
+        "Mail" => { glyph: "󰇰", padding: [1, 2] },
+        "Movies" => { glyph: "󰿎", padding: [1, 2] },
+        "Music" => { glyph: "󱍙", padding: [1, 2] },
+        "Pictures" => { glyph: "󰉏", padding: [1, 2] },
+        "Videos" => { glyph: "", padding: [1, 2] },
+        "build" => { glyph: "󱧼", padding: [1, 2] },
+        "cabal" => { glyph: "", fg: "#A074C4", padding: [1, 2] },
+        "config" => { glyph: "", padding: [1, 2] },
+        "home" => { glyph: "󱂵", padding: [1, 2] },
+        "include" => { glyph: "", padding: [1, 2] },
+        "node_modules" => { glyph: "", padding: [1, 2] },
+        "npm_cache" => { glyph: "", padding: [1, 2] },
+        "src" => { glyph: "󰣞", padding: [1, 2] },
+        "ssh" => { glyph: "󰢬", padding: [1, 2] },
     },
 });
 
@@ -1265,14 +1282,18 @@ impl Directory {
     #[must_use]
     pub fn get(&self, name: &str, is_open: bool) -> Option<Icon> {
         if is_open {
-            return self
-                .icons
-                .get("open")
-                .or_else(|| DIRECTORY.icons.get("open"))
-                .copied();
+            return if let Some(icon) = self.icons.get("open") {
+                if let Some(base) = DIRECTORY.icons.get("open") {
+                    Some(base.patch_from_user_override(*icon))
+                } else {
+                    DIRECTORY.icons.get("open").copied()
+                }
+            } else {
+                DIRECTORY.icons.get("open").copied()
+            };
         }
 
-        // All icons in `icons` are user overrides.
+        // All icons in `self.icons` are user overrides.
         if let Some(icon) = self.icons.get(name) {
             // If there is no existing `base` icon, then just
             // return whatever the user provided.
@@ -1291,7 +1312,6 @@ impl Directory {
             DIRECTORY
                 .icons
                 .get(name)
-                .or_else(|| DIRECTORY.icons.get(name))
                 .or_else(|| DIRECTORY.icons.get("default"))
                 .copied()
         }

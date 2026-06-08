@@ -277,16 +277,11 @@ impl EditorView {
             .map(|ruler| viewport.clip_left(ruler).with_width(1))
             .for_each(|area| {
                 let icons = ICONS.load();
-                // FIX: Ruler doesn't draw to the statusline when bufferline and
-                // breadcrumbs are shown.
-                //
-                // `=area.height` worked when those things are enabled, but when
-                // disabled or not shown, the ruler draws over the statusline.
-                for y in area.y..area.height {
+                for y in area.top()..area.bottom() {
                     surface.set_string(
                         area.x,
                         y,
-                        icons.ui().r#virtual().ruler().to_string(),
+                        &icons.ui().r#virtual().ruler().to_string(),
                         style,
                     );
                 }

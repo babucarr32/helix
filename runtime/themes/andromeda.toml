@@ -1,6 +1,6 @@
 
 # Interface colors
-"ui.background" = { bg = "background" }
+"ui.background" = { bg = "" }
 "ui.background.separator" = { fg = "muted" }
 "ui.cursor" = { fg = "background", bg = "cursor" }
 "ui.cursor.normal" = { fg = "background", bg = "cursor" }
@@ -12,7 +12,7 @@
 "ui.cursor.primary.insert" = { fg = "background", bg = "accent" }
 "ui.cursor.primary.select" = { fg = "background", bg = "purple" }
 
-"ui.gutter" = { bg = "background" }
+"ui.gutter" = { bg = "" }
 "ui.gutter.selected" = { bg = "line_highlight" }
 "ui.linenr" = { fg = "line_numbers" }
 "ui.linenr.selected" = { fg = "accent", modifiers = ["bold"] }

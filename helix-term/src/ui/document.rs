@@ -441,7 +441,7 @@ impl<'a> TextRenderer<'a> {
             self.surface.set_string(
                 x,
                 y,
-                stack_format!("{}", self.indent_guide_char),
+                &stack_format!("{}", self.indent_guide_char),
                 self.indent_guide_style,
             );
         }

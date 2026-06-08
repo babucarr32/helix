@@ -927,7 +927,7 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
                                 surface.set_stringn(
                                     inner.x + width,
                                     inner.y + idx as u16,
-                                    format!("{name}/"),
+                                    &format!("{name}/"),
                                     inner.width as usize,
                                     theme.get("ui.text.directory"),
                                 );
@@ -963,7 +963,7 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
                                 surface.set_stringn(
                                     inner.x + icon.width(),
                                     inner.y + idx as u16,
-                                    name,
+                                    &name,
                                     inner.width as usize,
                                     theme.get("ui.text"),
                                 );
@@ -971,7 +971,7 @@ impl<T: 'static + Send + Sync, D: 'static + Send + Sync> Picker<T, D> {
                                 surface.set_stringn(
                                     inner.x,
                                     inner.y + idx as u16,
-                                    name,
+                                    &name,
                                     inner.width as usize,
                                     theme.get("ui.text"),
                                 );
