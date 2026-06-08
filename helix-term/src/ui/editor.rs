@@ -369,6 +369,11 @@ impl EditorView {
         theme: &Theme,
         overlay_highlights: &mut Vec<OverlayHighlights>,
     ) {
+        // Skip redundant work if no diagnostics.
+        if doc.diagnostics().is_empty() {
+            return;
+        }
+
         use helix_core::diagnostic::{DiagnosticTag, Range, Severity};
         let get_scope_of = |scope| {
             theme
@@ -726,12 +731,12 @@ impl EditorView {
                         let style = if icon.is_user_overridden() {
                             base.patch(icon.style())
                         } else {
-                            // WARN: Order matters, with `name` needing to be first
-                            // to match exact file names before extensions.
+                            // WARN: Order matters, with `name` needing to be
+                            // first to match exact filenames before extensions.
                             [name, ext]
                                 .into_iter()
                                 .flatten()
-                                .find_map(|scope| file.get_style_from_theme(theme, scope))
+                                .find_map(|scope| file.get_active_style_from_theme(theme, scope))
                                 .map_or_else(
                                     || base.patch(icon.style()),
                                     |style| base.patch(icon.style()).patch(style),
@@ -1341,9 +1346,8 @@ impl EditorView {
 
                     let (view, doc) = current!(cxt.editor);
 
-                    let path = match doc.path() {
-                        Some(path) => path.clone(),
-                        None => return EventResult::Ignored(None),
+                    let Some(path) = doc.path().map(ToOwned::to_owned) else {
+                        return EventResult::Ignored(None);
                     };
 
                     if let Some(char_idx) =
