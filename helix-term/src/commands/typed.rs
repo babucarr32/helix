@@ -1520,7 +1520,7 @@ fn reload(cx: &mut compositor::Context, _args: Args, event: PromptEvent) -> anyh
         cx.editor
             .language_servers
             .file_event_handler
-            .file_changed(path);
+            .file_changed(path.to_path_buf());
     }
 
     if doc.should_request_full_file_blame(auto_fetch) {
